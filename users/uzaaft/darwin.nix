@@ -28,6 +28,10 @@ in {
         name = "steipete/tap";
         trusted = true;
       }
+      {
+        name = "uzaaft/tap";
+        trusted = true;
+      }
       # {
       #   name = "uzaaft/costbar";
       #   trusted = true;
@@ -79,6 +83,9 @@ in {
     ];
     brews = [
       "gnupg"
+      # Prebuilt Metal binaries; no local builds.
+      "llama.cpp"
+      "uzaaft/tap/stable-diffusion-cpp"
     ];
   };
 
