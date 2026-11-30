@@ -164,6 +164,9 @@
   };
   systemd.network = {
     enable = true;
+    # Consider the system online once either Ethernet or Wi-Fi is up, so an
+    # unplugged cable does not stall boot and activation for the full timeout.
+    wait-online.anyInterface = true;
     networks = {
       "10-ethernet" = {
         matchConfig = {
@@ -175,9 +178,6 @@
       "20-wireless" = {
         matchConfig.WLANInterfaceType = "station";
         networkConfig.DHCP = "yes";
-        # A disconnected Wi-Fi adapter must not block boot or activation when
-        # Ethernet is the active network connection.
-        linkConfig.RequiredForOnline = false;
         # Prefer Ethernet whenever both links have a default route.
         dhcpV4Config.RouteMetric = 1025;
         ipv6AcceptRAConfig.RouteMetric = 1025;
