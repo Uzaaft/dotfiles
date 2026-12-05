@@ -6,21 +6,21 @@
   makeWrapper,
   ripgrep,
 }: let
-  version = "1.5.22";
+  version = "1.5.25";
   # URLs embed an upstream build number, so each system pins the full URL.
   release =
     {
       "aarch64-darwin" = {
-        url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.22-5241614164164608/darwin-arm/cli_mac_arm64.tar.gz";
-        hash = "sha512-DEh3jZCz4wuQ0DflBJs1n0t0yQtjvwgNaPM2KAipSKrwnlR2rRFLliwBNaWmyRoUkCKCZr9AbVtdPQruQj4vgA==";
+        url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.25-4542227695927296/darwin-arm/cli_mac_arm64.tar.gz";
+        hash = "sha512-4AdCa2ej+/8UvZVMEGHLg5syKVYnMaWkloRIvdz0powNbVXl7W3gu/BJZz4xpP07UFIoSLbgwUKZbteTUsLkCg==";
       };
       "aarch64-linux" = {
-        url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.22-5241614164164608/linux-arm/cli_linux_arm64.tar.gz";
-        hash = "sha512-xC+NvwRfQEFjQVW8xCrYKXy+NL9sPgjah8sx2bhXVWSW3GuwbFetqB5gEEV8dQAIus16TW1ZmzyVGHBoGoV/Kw==";
+        url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.25-4542227695927296/linux-arm/cli_linux_arm64.tar.gz";
+        hash = "sha512-3AuXSv/eliOxWe7DTXL9SPDSIFOKf6YMaP94YV5ltzKj4CBp8MRsPH0lSToZ+abab+YN1x013D6x3FcYt0fURg==";
       };
       "x86_64-linux" = {
-        url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.22-5241614164164608/linux-x64/cli_linux_x64.tar.gz";
-        hash = "sha512-7q7oAVcgc6j6jBufqqxi/S1+m3boub0n1fFHB8+lxk7oZh4I5X67qKJe/gcUxf6dApop4EEsNS62cUyWmdH7NQ==";
+        url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.25-4542227695927296/linux-x64/cli_linux_x64.tar.gz";
+        hash = "sha512-sUrra+hrpBEe0yfhjGt7YkuxfTTb+dcrnjq7d698rxEIpF/m9IB2Tx6VretoS8QRJkK8DOTVp2N6bu907fheCg==";
       };
     }.${stdenv.hostPlatform.system}
     or (throw "agy: unsupported system ${stdenv.hostPlatform.system}");

@@ -3,12 +3,12 @@
 
   inputs = {
     # We use the unstable nixpkgs repo for some packages.
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
     # Spesific nixpkgs for darwin as recommended by nix-darwin docs.
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -20,7 +20,7 @@
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
 
     darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -34,7 +34,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+    # Follow our nixpkgs so the login server's glibc matches the system PAM
+    # modules it dlopens; a mismatch fails every PAM account check.
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     snowstead.url = "github:Polymath-AS/snowstead";
   };
 
