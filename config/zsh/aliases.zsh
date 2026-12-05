@@ -23,6 +23,7 @@ alias gt="git tag";
 alias ":q"="exit";
 alias pp="pnpm"
 alias atc="amp threads continue"
+alias aclaude='CLAUDE_CONFIG_DIR="$HOME/.claude-antithesis" claude'
 alias ls-scripts='cat package.json | jq .scripts'
 
 

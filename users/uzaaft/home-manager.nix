@@ -164,6 +164,9 @@ in {
     ".local/bin/git-project" = {
       source = mutableConfig "stowed/.local/bin/git-project";
     };
+    ".local/bin/aclaude" = {
+      source = mutableConfig "stowed/.local/bin/aclaude";
+    };
     ".cargo/config.toml" = {
       source = mutableConfig "stowed/.cargo/config.toml";
     };
@@ -172,6 +175,7 @@ in {
     };
     ".agents/skills".source = mutableConfig "users/uzaaft/agent-skills";
     ".claude/skills".source = mutableConfig "users/uzaaft/agent-skills";
+    ".claude-antithesis/skills".source = mutableConfig "users/uzaaft/agent-skills";
   };
 
   # Claude Code saves its settings by writing a temporary file beside the
@@ -179,8 +183,9 @@ in {
   # link that is the read-only store, so the link goes straight to the
   # dotfiles instead, and saves (such as installing a plugin) land there.
   home.activation.claudeSettings = lib.hm.dag.entryAfter ["linkGeneration"] ''
-    run mkdir -p "$HOME/.claude"
+    run mkdir -p "$HOME/.claude" "$HOME/.claude-antithesis"
     run ln -sfn "${dotfilesPath}/users/uzaaft/claude/settings.json" "$HOME/.claude/settings.json"
+    run ln -sfn "${dotfilesPath}/users/uzaaft/claude/settings.json" "$HOME/.claude-antithesis/settings.json"
   '';
 
   home.activation.rexConfigDirectory = lib.hm.dag.entryBetween ["linkGeneration"] ["writeBoundary"] ''
