@@ -21,7 +21,8 @@
   users.users.uzaaft = {
     isNormalUser = true;
     home = "/home/uzaaft";
-    extraGroups = ["wheel" "podman" "video"];
+    # dialout: serial access to USB microcontrollers (ESP32 /dev/ttyACM*) for flashing.
+    extraGroups = ["wheel" "podman" "video" "dialout"];
     shell = pkgs.nushell;
     hashedPassword = "$6$5h.pMKRtGXli6Ix0$IW1YG5nUV9K0Z.TuXWU0E6N0maqrcWMf1exw0TgkKKDwFZ9grjBFsE.OiNCYiRW.ibuRgEeEVbAn4jrIYiwDZ0";
     openssh.authorizedKeys.keys = [
