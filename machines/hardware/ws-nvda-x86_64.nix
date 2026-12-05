@@ -22,23 +22,7 @@
   hardware.amdgpu.initrd.enable = true;
 
   hardware.nvidia = {
-    # nixos-26.05 currently carries an older driver. Pin the current NVIDIA
-    # new-feature release until the channel catches up; mkDriver still binds it
-    # to kernelPackages, so it is rebuilt for the configured kernel.
-    package = let
-      packagedDriver = config.boot.kernelPackages.nvidiaPackages.latest;
-    in
-      if lib.versionAtLeast packagedDriver.version "620.70.06"
-      then packagedDriver
-      else
-        config.boot.kernelPackages.nvidiaPackages.mkDriver {
-          version = "620.70.06";
-          sha256_64bit = "sha256-KRGOOr0IwHVZvMo9nHYjjQOUkK8DYqLlvPy+cgSv1LE=";
-          sha256_aarch64 = "sha256-P6ZaknHg3eKk5YxJZcOIhaAqOkKszcsm/IF0EGB/PgM=";
-          openSha256 = "sha256-dV8vzniUl3UJoG2Q3KdoUJigLRuQeTniUfB670gb1Mw=";
-          settingsSha256 = "sha256-CFBRmXFJ9eAf5BRlHMBolahz1Pshr9giI7zcZC29oZ8=";
-          persistencedSha256 = "sha256-FpGzhArrvR1nEt8lKDzNEnbvHvGP36gL1dINvpDAkpA=";
-        };
+    package = config.boot.kernelPackages.nvidiaPackages.latest;
 
     videoAcceleration = false;
     modesetting.enable = true;
