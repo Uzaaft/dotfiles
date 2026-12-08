@@ -47,24 +47,34 @@
   dotfilesPath = "${config.home.homeDirectory}/repositories/github.com/uzaaft/dotfiles";
   mutableConfig = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/${path}";
 
-  rexHosts = lib.optionals (currentSystemName == "macbook-m5") [
-    {
-      label = "macbook-m3-max-rex.tailed558.ts.net";
-      endpoints = ["macbook-m3-max-rex.tailed558.ts.net"];
-    }
-    {
-      label = "bobr";
-      endpoints = ["https://uzaaft@bobr.tailed558.ts.net"];
-    }
-    {
-      label = "eik-a100-vm";
-      endpoints = ["https://eik-a100-vm.tailed558.ts.net"];
-    }
-    {
-      label = "eik-rtx6000-vm";
-      endpoints = ["https://eik-rtx6000-vm.tailed558.ts.net"];
-    }
-  ];
+  rexHosts =
+    lib.optionals (currentSystemName == "macbook-m5") [
+      {
+        label = "macbook-m3-max-rex.tailed558.ts.net";
+        endpoints = ["macbook-m3-max-rex.tailed558.ts.net"];
+      }
+      {
+        label = "bobr";
+        endpoints = ["https://uzaaft@bobr.tailed558.ts.net"];
+      }
+      {
+        label = "eik-a100-vm";
+        endpoints = ["https://eik-a100-vm.tailed558.ts.net"];
+      }
+      {
+        label = "eik-rtx6000-vm";
+        endpoints = ["https://eik-rtx6000-vm.tailed558.ts.net"];
+      }
+    ]
+    ++ lib.optionals (currentSystemName == "ws-nvda-x86_64") [
+      {
+        label = "archrex";
+        endpoints = [
+          "http://macbook.tailed558.ts.net:7297"
+          "http://macbook-m3-max.tailed558.ts.net:7297"
+        ];
+      }
+    ];
 in {
   imports = [
     inputs.direnv-instant.homeModules.direnv-instant

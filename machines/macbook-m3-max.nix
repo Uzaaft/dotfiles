@@ -61,9 +61,13 @@ in {
         "unix://${home}/Library/Application%20Support/rex/server.sock"
         "--config"
         "${home}/.config/rex/init.lua"
+        "--extra-listen"
+        "tailnet://:7297"
+        "--tailnet-allow-identified"
         "--tailscale"
         "--tailscale-hostname"
         "macbook-m3-max-rex"
+        "--tailscale-allow-tailnet-members"
         "--websocket-origin-pattern"
         "https://rex.superlogical.com"
       ];
