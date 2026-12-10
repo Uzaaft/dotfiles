@@ -46,6 +46,7 @@
 
   dotfilesPath = "${config.home.homeDirectory}/repositories/github.com/uzaaft/dotfiles";
   mutableConfig = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/${path}";
+  rexPkg = inputs.rex.packages.${pkgs.stdenv.hostPlatform.system}.rex;
 
   rexHosts =
     lib.optionals (currentSystemName == "macbook-m5") [
@@ -220,8 +221,8 @@ in {
       "rex/init.lua" = {
         source = mutableConfig "users/uzaaft/rex/init.lua";
       };
-      "rex/layout.lua" = {
-        source = mutableConfig "users/uzaaft/rex/layout.lua";
+      "rex/auto-label.lua" = {
+        source = mutableConfig "users/uzaaft/rex/auto-label.lua";
       };
       "rex/hosts.lua" = {
         text = lib.concatMapStringsSep "\n" (host: ''
@@ -277,6 +278,38 @@ in {
   # The system launchd daemon owns the runner server; the upstream Home
   # Manager module supplies the CLI, terminfo, and SSH terminal fallback.
   programs.rex.enable = isMacRunner;
+
+  # Keep unnamed Rex panes and tabs labeled from OSC 7501 status and processes.
+  systemd.user.services.rex-auto-label = lib.mkIf isLinux {
+    Unit = {
+      Description = "Auto-label unnamed Rex panes and tabs";
+      StartLimitIntervalSec = 0;
+    };
+    Service = {
+      ExecStart = "${lib.getExe rexPkg} --autostart=false do --all ${config.xdg.configHome}/rex/auto-label.lua";
+      Restart = "always";
+      RestartSec = 5;
+    };
+    Install = {
+      WantedBy = ["default.target"];
+    };
+  };
+
+  launchd.agents.rex-auto-label = lib.mkIf isDarwin {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        (lib.getExe rexPkg)
+        "--autostart=false"
+        "do"
+        "--all"
+        "${config.xdg.configHome}/rex/auto-label.lua"
+      ];
+      RunAtLoad = true;
+      KeepAlive = true;
+      ThrottleInterval = 10;
+    };
+  };
 
   programs.ssh = lib.mkIf isDarwin {
     enable = true;
@@ -363,6 +396,9 @@ in {
       # into an autoload directory that may not match this config directory.
       source ${pkgs.runCommand "oh-my-posh-init.nu" {nativeBuildInputs = [pkgs.nushell];} ''
         ${lib.getExe pkgs.oh-my-posh} init nu --print --config ${./omp.json} > "$out"
+      ''}
+      source ${pkgs.runCommand "rex-completion.nu" {} ''
+        ${lib.getExe rexPkg} completion nu > "$out"
       ''}
       $env.config.show_banner = false
       $env.config.highlight_resolved_externals = true

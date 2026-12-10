@@ -1,6 +1,34 @@
 -- Home Manager generates this module with hosts for the current platform.
 require("hosts")
 
+-- Session restore: built-in rules already cover claude (preserving
+-- CLAUDE_CONFIG_DIR for aclaude), codex, copilot, crush, gemini, opencode,
+-- pi, and vibe. Add rules for tools we run daily. Guarded so older Rex
+-- servers without rex.set/rex.match still reload the rest of init.lua.
+if rex.set and rex.match then
+    rex.set("resume.trust.amp", {
+        command = { "amp", "threads", "continue", rex.match.uuid { prefix = "T-" } },
+        detect = true,
+    })
+    rex.set("resume.trust.ssh", {
+        command = { "ssh", rex.match.any },
+        flags = {
+            ["-A"] = "keep",
+            ["-p"] = { "keep", values = 1 },
+            ["-l"] = { "keep", values = 1 },
+        },
+        detect = true,
+    })
+    rex.set("resume.trust.nvim_session", {
+        command = { "nvim", "-S", rex.match.under("~/.local/state/nvim/sessions") },
+    })
+    rex.set("resume.trust.nvim", {
+        command = { "nvim" },
+        dir = "~/repositories",
+        detect = true,
+    })
+end
+
 -- Layout helpers
 
 local function must(result, err)
@@ -289,8 +317,12 @@ rex.bind("ctrl+a>r", "client.config.reload")
 rex.bind("ctrl+a>shift+[Semicolon]", "client.palette.toggle")
 rex.bind("ctrl+a>v", "client.sidebar.activity.toggle")
 rex.bind("ctrl+a>shift+v", "pane.view_activity")
+rex.bind("ctrl+a>ctrl+v", "client.sidebar.activity.by_priority")
 rex.bind("ctrl+a>b", "client.sidebar.toggle")
+rex.bind("ctrl+a>shift+b", "session.collapse_others")
 rex.bind("ctrl+a>t", "client.theme.change")
+rex.bind("ctrl+a>shift+t", "client.quick_terminal.toggle")
+rex.bind("ctrl+a>shift+p", "client.host.forward_port")
 rex.bind("ctrl+a>shift+[Comma]", "client.settings")
 rex.bind("ctrl+a>ctrl+h", "client.setting.terminal.keyboard.sequence_hints")
 
@@ -300,24 +332,31 @@ rex.bind("ctrl+a>shift+s", "open_project")
 rex.bind("ctrl+a>shift+w", "open_workspace")
 rex.bind("ctrl+a>shift+[Digit4]", "session.rename")
 rex.bind("ctrl+a>w", "pane.go_to")
+rex.bind("ctrl+a>u", "session.undo_close")
 
 -- Tabs: new tabs and splits inherit the focused terminal's working directory.
 rex.bind("ctrl+a>c", "client.tab.new")
 rex.bind("ctrl+a>[Comma]", "client.tab.rename")
 rex.bind("ctrl+a>n", "client.tab.next")
 rex.bind("ctrl+a>p", "client.tab.previous")
+rex.bind("ctrl+a>shift+u", "client.tab.unread")
+rex.bind("ctrl+a>shift+q", "client.tab.mute")
 rex.bind("ctrl+a>shift+left", "client.tab.move.backward")
 rex.bind("ctrl+a>shift+right", "client.tab.move.forward")
--- Rex exposes previous-in-order, not tmux's most-recently-used last-window.
-rex.bind("ctrl+space", "client.tab.previous")
-rex.bind("ctrl+a>ctrl+space", "client.tab.previous")
+-- MRU jump-back across tabs and sessions via server focus history.
+rex.bind("ctrl+space", "client.navigate.back")
+rex.bind("ctrl+a>ctrl+space", "client.navigate.back")
+rex.bind("ctrl+a>ctrl+o", "client.navigate.back")
+rex.bind("ctrl+a>shift+ctrl+space", "client.navigate.forward")
 for index = 1, 9 do
     rex.bind("ctrl+a>[Digit" .. index .. "]", "client.tab.goto", { index = index })
 end
 
 -- Pane navigation and layout
+rex.bind("ctrl+a>enter", "pane.split.auto")
 rex.bind("ctrl+a>shift+[Quote]", "pane.split.down")
 rex.bind("ctrl+a>shift+[Digit5]", "pane.split.right")
+rex.bind("ctrl+a>[Period]", "pane.rename")
 rex.bind("ctrl+a>h", "pane.focus.left")
 rex.bind("ctrl+a>j", "pane.focus.down")
 rex.bind("ctrl+a>k", "pane.focus.up")
@@ -342,6 +381,9 @@ rex.bind("ctrl+a>shift+[Digit1]", "pane.move_to_new_tab")
 rex.bind("ctrl+a>m", "pane.move_to_tab")
 rex.bind("ctrl+a>g", "pane.go_to_directory")
 rex.bind("ctrl+a>i", "pane.insert_path")
+rex.bind("ctrl+a>shift+i", "pane.insert_file")
+rex.bind("ctrl+a>alt+i", "pane.insert_photo")
+rex.bind("ctrl+a>q", "client.quick_look")
 
 -- Native copy mode supplies vi motions, v/V/Ctrl-v selection, y/Enter to yank,
 -- and q/Escape to leave. Keep PageUp available for scrolling without copy mode.

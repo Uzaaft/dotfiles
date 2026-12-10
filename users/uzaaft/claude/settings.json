@@ -86,5 +86,18 @@
       "**Org-specific CLIs**: None configured",
       "routine under /Users/uzaaft/repositories/github.com/polymath-as/solidus/ prefix: jj and uv usage observed in this project's transcripts"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
   }
 }
