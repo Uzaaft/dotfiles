@@ -11,20 +11,20 @@
   socat,
   zstd,
 }: let
-  version = "2.1.339";
+  version = "2.1.345";
   release =
     {
       "aarch64-darwin" = {
         platform = "darwin-arm64";
-        hash = "sha256-gBS3xnJ+X3MQROxoXcUah57v17qVE5zk6PD8qzJ7n+c=";
+        hash = "sha256-7YdmGBkWuOHsvL78lQuvLFeeFsh5wlPdmzGK7cZiYYo=";
       };
       "aarch64-linux" = {
         platform = "linux-arm64";
-        hash = "sha256-zxXXM4p/cs0UwCB22/q1Viw7LbEJuIS8rN/GZyx6wzU=";
+        hash = "sha256-2Tr6FSNr5ZAax5i6j0yhOxc8+wC3kThsDa0BRpQu+S4=";
       };
       "x86_64-linux" = {
         platform = "linux-x64";
-        hash = "sha256-3Y/F8cBfvZGQW0xHJS7N/yX1D1tYud4Bt3Jk9bJMrtg=";
+        hash = "sha256-ahSr8GgG6mArTE0h+HbSw8ta8PjhlZueU9t3QoPbblw=";
       };
     }.${
       stdenv.hostPlatform.system

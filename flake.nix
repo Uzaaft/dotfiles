@@ -40,7 +40,24 @@
       url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    snowstead.url = "github:Polymath-AS/snowstead";
+    snowstead = {
+      url = "github:Polymath-AS/snowstead";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        nixpkgs-cli.follows = "nixpkgs";
+        nixpkgs-host.follows = "nixpkgs";
+      };
+    };
+    socrates = {
+      url = "git+ssh://git@github.com/Uzaaft/socrates.git";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        aedit.inputs = {
+          crane.follows = "snowstead/crane";
+          rust-overlay.follows = "snowstead/rust-overlay";
+        };
+      };
+    };
   };
 
   outputs = {
@@ -68,6 +85,7 @@
           # Upstream's integration tests currently assume Linux PTY behavior.
           doCheck = !prev.stdenv.isDarwin;
         };
+        socrates = inputs.socrates.packages.${system}.default;
         jujutsu = unstable.jujutsu;
         hunk = unstable.hunk;
         nushell = unstable.nushell;

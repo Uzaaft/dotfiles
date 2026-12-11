@@ -71,8 +71,8 @@
       {
         label = "archrex";
         endpoints = [
-          "http://macbook.tailed558.ts.net:7297"
-          "http://macbook-m3-max.tailed558.ts.net:7297"
+          "ssh://archmac.tailed558.ts.net"
+          "ssh://macbook-m3-max.tailed558.ts.net"
         ];
       }
     ];

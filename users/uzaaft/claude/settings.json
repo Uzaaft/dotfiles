@@ -6,8 +6,6 @@
   },
   "model": "fable",
   "skillOverrides": {
-    "frontend-design:frontend-design": "off",
-    "anthropic-skills:artifact-emulator": "off",
     "anthropic-skills:docs": "off",
     "anthropic-skills:docx": "off",
     "anthropic-skills:google-workspace": "off",
