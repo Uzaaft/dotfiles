@@ -133,6 +133,7 @@ update:
 	$(MAKE) amp/update
 	$(MAKE) agy/update
 	$(MAKE) claude-code/update
+	$(MAKE) codex/update
 	nix flake update
 
 # Update amp to the latest npm release
@@ -146,6 +147,10 @@ agy/update:
 # Update claude-code to the latest npm release
 claude-code/update:
 	nix-shell -p nodejs --run "cd packages/claude-code && ./update.sh"
+
+# Update codex to the latest GitHub release
+codex/update:
+	cd packages/codex && ./update.sh
 
 # Show the current system generation
 show:
@@ -173,4 +178,5 @@ help:
 	@echo "  amp/update - Update amp to the latest npm release"
 	@echo "  agy/update - Update agy to the latest release"
 	@echo "  claude-code/update - Update claude-code to the latest npm release"
+	@echo "  codex/update - Update codex to the latest GitHub release"
 	@echo "  show    - Show system generations"

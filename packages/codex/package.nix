@@ -6,24 +6,24 @@
   bubblewrap,
   ripgrep,
 }: let
-  version = "0.166.0";
+  version = "0.177.1";
 
   release =
     {
       "aarch64-darwin" = {
         target = "aarch64-apple-darwin";
-        hash = "sha256-xIgkRi/FdoHq+wkl2XsRtYkBBHVhOQT1cLQv6lPiQNU=";
-        hostHash = "sha256-er1Q/l8DNJWntpPEX7gtxXCToY8cS6PoBDV33kbFx8U=";
+        hash = "sha256-+gZA6cJgr22RZcdz5SHBZE1iuaki7tTD1GBLqXudvHw=";
+        hostHash = "sha256-yeP9asXTwL50VoDf6zltyO4DEpZlm0mnvGJtpG7v2ug=";
       };
       "aarch64-linux" = {
         target = "aarch64-unknown-linux-musl";
-        hash = "sha256-lOtwdgXsJkay4Ft+33xOezzPArFiN8NK6b64z7f4EKk=";
-        hostHash = "sha256-rJjR+HjjU6FsunEf1Hv+8vbIFBCb3YGe4ra21qGXAec=";
+        hash = "sha256-5i4tFhDW2YrteIXoj3BC+dd/lNzU2/RPb941uevVgYY=";
+        hostHash = "sha256-AfDl3R2+BGjyWdkGnizvAk7fvHwP8fa8iEabk7ZnOwU=";
       };
       "x86_64-linux" = {
         target = "x86_64-unknown-linux-musl";
-        hash = "sha256-oL9XLS+T8FbGcSpto0jpYHjchPOIX9e+Z4B+84nLOXg=";
-        hostHash = "sha256-dYgzT9R7xAA9lwtw39TR5FeEkbHpuqcpdqTC1+l1kNo=";
+        hash = "sha256-AwTlw/+DtHoqprpkeZucX8u5St4ZxhKa+hC2SQDhVNU=";
+        hostHash = "sha256-u3tzLDlau4OphSRc1SK0LUwhu79qjv3yNhN9IR62sTU=";
       };
     }.${
       stdenvNoCC.hostPlatform.system
