@@ -127,6 +127,7 @@ in {
     [
       pkgs.amp
       pkgs.snowstead
+      pkgs.socrates
       pkgs.neovim
       # Stuff
       # CLI tools
