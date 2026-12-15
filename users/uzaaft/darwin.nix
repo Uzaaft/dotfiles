@@ -44,6 +44,7 @@ in {
       "claude"
       "cloudflare-warp"
       "codexbar"
+      "antigravity-cli"
       {
         name = "ghostty@tip";
         greedy = true;
