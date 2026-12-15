@@ -486,6 +486,31 @@
         "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz"
       }
     },
+    "porta": {
+      "inputs": {
+        "aedit": [
+          "socrates",
+          "aedit"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "session-finder-src": "session-finder-src"
+      },
+      "locked": {
+        "lastModified": 1797349777,
+        "narHash": "sha256-xAgq4/29VEUTR+/9jfL0td97eCUXnotM7l+S0SEl5DU=",
+        "ref": "refs/heads/main",
+        "rev": "29f5de5f4192f28d33287cfdf9fa41597a38a162",
+        "revCount": 11,
+        "type": "git",
+        "url": "ssh://git@github.com/Polymath-AS/porta.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/Polymath-AS/porta.git"
+      }
+    },
     "rex": {
       "inputs": {
         "nixpkgs": [
@@ -513,6 +538,7 @@
         "jj-get": "jj-get",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "porta": "porta",
         "rex": "rex",
         "snowstead": "snowstead",
         "socrates": "socrates"
@@ -536,6 +562,23 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "session-finder-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796317397,
+        "narHash": "sha256-8D/Rt5iSEfxjzM6MdF3mOtS0BxadYeV9ZMThOqUvDMI=",
+        "owner": "dmmulroy",
+        "repo": ".dotfiles",
+        "rev": "84547d8a5d76978e40787cc6ffdf57697f1146bc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dmmulroy",
+        "repo": ".dotfiles",
+        "rev": "84547d8a5d76978e40787cc6ffdf57697f1146bc",
         "type": "github"
       }
     },

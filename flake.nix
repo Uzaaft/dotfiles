@@ -58,6 +58,13 @@
         };
       };
     };
+    porta = {
+      url = "git+ssh://git@github.com/Polymath-AS/porta.git";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        aedit.follows = "socrates/aedit";
+      };
+    };
   };
 
   outputs = {
@@ -86,6 +93,7 @@
           doCheck = !prev.stdenv.isDarwin;
         };
         socrates = inputs.socrates.packages.${system}.default;
+        porta = inputs.porta.packages.${system}.porta;
         jujutsu = unstable.jujutsu;
         hunk = unstable.hunk;
         nushell = unstable.nushell;
