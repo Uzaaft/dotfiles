@@ -147,11 +147,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796886408,
-        "narHash": "sha256-HsTja5jzl1SkEKfqIkVJvqJwVLOHR1ItbIO4CTGLbhw=",
+        "lastModified": 1797491087,
+        "narHash": "sha256-ocw4uWFJb4Jcb6DZ9Ycldg4erwizqJ7gVa93UuqrC/c=",
         "owner": "Mic92",
         "repo": "direnv-instant",
-        "rev": "ff0abd82a56c116c11e1b06e6064ac1df3a673f8",
+        "rev": "0beae9c9d6cb315588eb57cdfca81ec19094cf89",
         "type": "github"
       },
       "original": {
@@ -327,11 +327,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797052598,
-        "narHash": "sha256-zybrwawu3muLEEEariE7Jb8cQQV/UyjmL5q3OzTJVmU=",
+        "lastModified": 1797704460,
+        "narHash": "sha256-vJwVuPSAgaguvZVio39P/dAYZvXuGq5iHJxAwUh1TF8=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "3be7d9ff828ecc71ea5f1228ccaa235e59c510a0",
+        "rev": "9119e111003c5f7bacaf5c51e554f93d8c32f1f1",
         "type": "github"
       },
       "original": {
@@ -448,11 +448,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1797189117,
-        "narHash": "sha256-zsKOzohNknKI3FfrbWAdSFvq2di/VyGUHtca4IMzQO8=",
-        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1142255.39b5f66b5e5b/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
@@ -475,11 +475,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1797243615,
-        "narHash": "sha256-5iNoC53gzONtiKbsxHUvdIbzsE0UNRlivtGxvkfwNRM=",
-        "rev": "58ac2f0e900fb9d4929b18f4e4c5864aeabeb978",
+        "lastModified": 1797719385,
+        "narHash": "sha256-OOOkS9mSubA41I+7frMerCJFGCvuxqoJ3x1J+IakMqg=",
+        "rev": "278fc0985ac9e8660f513971a9192699f0b63dd1",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2553.58ac2f0e900f/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3145.278fc0985ac9/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
@@ -498,11 +498,11 @@
         "session-finder-src": "session-finder-src"
       },
       "locked": {
-        "lastModified": 1797349777,
-        "narHash": "sha256-xAgq4/29VEUTR+/9jfL0td97eCUXnotM7l+S0SEl5DU=",
+        "lastModified": 1797453237,
+        "narHash": "sha256-avXKp7QKOHYDNdtGO+XSL0zhtraU8VbIF8at0e8xbCE=",
         "ref": "refs/heads/main",
-        "rev": "29f5de5f4192f28d33287cfdf9fa41597a38a162",
-        "revCount": 11,
+        "rev": "e80a174df019c07601b8652fcc9eb9ea5d1f0f2d",
+        "revCount": 20,
         "type": "git",
         "url": "ssh://git@github.com/Polymath-AS/porta.git"
       },
@@ -518,10 +518,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797333186,
-        "narHash": "sha256-RLq7GtKw3smVCLzeUQDcbT00l4Nvc73PgRJX9wkXn54=",
+        "lastModified": 1797803711,
+        "narHash": "sha256-aU6AGgFAANurPweYTe0LvkBdMqP+QEoLzUeYzCTvxvY=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3293.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3547.tar.gz"
       },
       "original": {
         "type": "tarball",
