@@ -71,8 +71,9 @@ end
 
 -- Projects: one session per checkout under ~/repositories/HOST/OWNER/REPO.
 -- jj workspaces from open_workspace sit beside their repository as REPO@NAME.
+-- Other Rex hosts' projects come from the cache project-index.lua keeps.
 
-local project_root = (os.getenv("GIT_PATH") or os.getenv("HOME") .. "/repositories"):gsub("/+$", "")
+local projects = require("projects")
 
 -- The output of a finished command, or its error if it failed.
 local function output(result)
@@ -98,41 +99,48 @@ local function project_label(dir)
     return ((owner .. "/" .. repo):gsub("@(.+)$", " [%1]"))
 end
 
-local function pick_project(title)
-    local items, seen = {}, {}
-    -- Secondary workspaces of a non-colocated jj repo have only .jj.
-    local find = { "find", project_root, "-mindepth", "2", "-maxdepth", "5", "(", "-name", ".git", "-o", "-name", ".jj", ")", "-prune" }
-    for marker in output(must(rex.exec(find))):gmatch("[^\n]+") do
-        local dir = marker:match("^(.*)/[^/]+$")
-        local owner, repo = dir:match("([^/]+)/([^/]+)$")
-        local name, workspace = repo:match("^(.-)@(.+)$")
-        if not seen[dir] then
-            seen[dir] = true
-            table.insert(items, {
-                id = dir,
-                title = name or repo,
-                subtitle = workspace,
-                detail = owner,
-                icon = workspace and "branch" or "folder",
-            })
+-- The chosen project as { host = LABEL or nil for this machine, dir = DIR }.
+-- With all_hosts, other hosts' projects come from the index cache.
+local function pick_project(title, all_hosts)
+    local entries = { { dirs = must(projects.scan_local()).projects } }
+    if all_hosts then
+        for host, entry in pairs(projects.read_cache().hosts) do
+            table.insert(entries, { host = host, dirs = entry.projects or {} })
         end
     end
-    -- Keep each repository's workspaces directly after it.
-    table.sort(items, function(a, b)
-        return a.id:gsub("@", " ") < b.id:gsub("@", " ")
-    end)
-    return rex.ui.pick{ title = title, placeholder = "Filter projects", confirm = "Open", items = items }
+
+    local items, choices = {}, {}
+    for _, entry in ipairs(entries) do
+        for _, dir in ipairs(entry.dirs) do
+            local owner, repo = dir:match("([^/]+)/([^/]+)$")
+            local name, workspace = repo:match("^(.-)@(.+)$")
+            -- This machine first, then each host; each repository's workspaces directly after it.
+            local key = (entry.host or "") .. "\0" .. dir:gsub("@", " ")
+            table.insert(items, {
+                id = key,
+                title = name or repo,
+                subtitle = workspace,
+                detail = entry.host and (owner .. " · " .. entry.host) or owner,
+                icon = workspace and "branch" or "folder",
+            })
+            choices[key] = { host = entry.host, dir = dir }
+        end
+    end
+    table.sort(items, function(a, b) return a.id < b.id end)
+    local key = rex.ui.pick{ title = title, placeholder = "Filter projects", confirm = "Open", items = items }
+    return key and choices[key]
 end
 
--- The session labelled for DIR, created with a shell there when it is missing.
-local function project_session(dir)
+-- The session labelled for DIR on SERVER (rex or rex.server(label)), created
+-- with a shell there when it is missing.
+local function project_session(server, dir)
     local label = project_label(dir)
-    for _, session in ipairs(must(rex.call("session.list")).sessions) do
+    for _, session in ipairs(must(server.call("session.list")).sessions) do
         if session.label == label then
             return session.session_id
         end
     end
-    return must(rex.call("session.create", {
+    return must(server.call("session.create", {
         label = label,
         initial_windows = {
             {
@@ -146,9 +154,15 @@ local function project_session(dir)
     })).session_id
 end
 
--- With cwd, as from jws in a shell, return the session for the caller to select.
-local function open(dir, from_shell)
-    local session_id = project_session(dir)
+-- Opens DIR on HOST, or on this machine when HOST is nil. With cwd, as from
+-- jws in a shell, return the session for the caller to select.
+local function open(ctx, host, dir, from_shell)
+    -- rex.call goes to the focused session's server, which is another
+    -- machine when ctx.server is set.
+    if host == nil and ctx.server ~= nil then
+        error("Focus a session on this machine to open its projects", 0)
+    end
+    local session_id = project_session(host and rex.server(host) or rex, dir)
     if from_shell then
         return { session_id = session_id }
     end
@@ -159,19 +173,21 @@ rex.action{
     name = "open_project",
     title = "Open Project…",
     category = "Session",
-    keywords = "new session project repository workspace picker sessionizer",
-    args = { cwd = "string?" },
-    run = function(_, args)
-        local dir = args.cwd or pick_project("Open project")
-        if dir then
-            return open(dir, args.cwd ~= nil)
+    keywords = "new session project repository workspace picker sessionizer host remote",
+    args = { cwd = "string?", host = "string?" },
+    run = function(ctx, args)
+        local project = args.cwd and { host = args.host, dir = args.cwd }
+            or pick_project("Open project", true)
+        if project then
+            return open(ctx, project.host, project.dir, args.cwd ~= nil)
         end
     end,
 }
 
--- The jj workspace of the terminal that ran the action, if it is in one.
+-- The jj workspace of the terminal that ran the action, if it is in one on
+-- this machine, where jj runs.
 local function block_workspace(ctx)
-    if ctx.block_id == nil then
+    if ctx.block_id == nil or ctx.server ~= nil then
         return nil
     end
     local process = rex.call("com.superlogical.terminal.process", {
@@ -209,7 +225,11 @@ rex.action{
     keywords = "new jj jujutsu workspace worktree bookmark branch session",
     args = { name = "string?", cwd = "string?" },
     run = function(ctx, args)
-        local repo = args.cwd or block_workspace(ctx) or pick_project("Open workspace in")
+        local repo = args.cwd or block_workspace(ctx)
+        if repo == nil then
+            local project = pick_project("Open workspace in", false)
+            repo = project and project.dir
+        end
         if repo == nil then
             return
         end
@@ -221,7 +241,7 @@ rex.action{
         if name == nil or name == "" then
             return
         end
-        return open(workspace_dir(repo, name), args.cwd ~= nil)
+        return open(ctx, nil, workspace_dir(repo, name), args.cwd ~= nil)
     end,
 }
 

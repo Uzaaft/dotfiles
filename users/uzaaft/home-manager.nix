@@ -226,6 +226,12 @@ in {
       "rex/auto-label.lua" = {
         source = mutableConfig "users/uzaaft/rex/auto-label.lua";
       };
+      "rex/projects.lua" = {
+        source = mutableConfig "users/uzaaft/rex/projects.lua";
+      };
+      "rex/project-index.lua" = {
+        source = mutableConfig "users/uzaaft/rex/project-index.lua";
+      };
       "rex/hosts.lua" = {
         text = lib.concatMapStringsSep "\n" (host: ''
           rex.host{
@@ -310,6 +316,38 @@ in {
       RunAtLoad = true;
       KeepAlive = true;
       ThrottleInterval = 10;
+    };
+  };
+
+  # Keep the Open Project picker's index of other hosts' projects fresh.
+  systemd.user.services.rex-project-index = lib.mkIf isLinux {
+    Unit = {
+      Description = "Index projects on other Rex hosts";
+      StartLimitIntervalSec = 0;
+    };
+    Service = {
+      ExecStart = "${lib.getExe rexPkg} --autostart=false do ${config.xdg.configHome}/rex/project-index.lua every=300";
+      Restart = "always";
+      RestartSec = 30;
+    };
+    Install = {
+      WantedBy = ["default.target"];
+    };
+  };
+
+  launchd.agents.rex-project-index = lib.mkIf isDarwin {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        (lib.getExe rexPkg)
+        "--autostart=false"
+        "do"
+        "${config.xdg.configHome}/rex/project-index.lua"
+        "every=300"
+      ];
+      RunAtLoad = true;
+      KeepAlive = true;
+      ThrottleInterval = 30;
     };
   };
 
