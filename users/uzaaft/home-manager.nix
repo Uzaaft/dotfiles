@@ -15,22 +15,13 @@
     vi = "nvim";
     vim = "nvim";
     # eza aliases
-    l = "eza -a --icons --color=always -s type -F ";
-    ll = "eza -l --icons --color=always -s type -F";
-    lll = "eza -la --icons --color=always -s type -F";
-    ls = "eza -a --icons --color=always -s type -F";
-    lt = "eza -T --icons=auto --group-directories-first --hyperlink";
-
+    # l = "eza -a --icons --color=always -s type -F ";
+    # ll = "eza -l --icons --color=always -s type -F";
+    # lll = "eza -la --icons --color=always -s type -F";
+    # ls = "eza -a --icons --color=always -s type -F";
+    # lt = "eza -T --icons=auto --group-directories-first --hyperlink";
+    #
     lg = "lazygit";
-    ldo = "lazydocker";
-    gg = "git get";
-    ga = "git add";
-    gc = "git commit";
-    gco = "git checkout";
-    gdiff = "git diff";
-    gp = "git push";
-    gs = "git status";
-    gt = "git tag";
     ":q" = "exit";
     c = "cargo";
     pp = "pnpm";
