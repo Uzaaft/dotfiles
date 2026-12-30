@@ -5,24 +5,24 @@
   makeWrapper,
   stdenvNoCC,
 }: let
-  version = "0.0.1798200054-gda733e";
+  version = "0.0.1798646444-g22e454";
 
   platformSources = {
     x86_64-linux = {
       url = "https://registry.npmjs.org/@ampcode/cli-linux-x64/-/cli-linux-x64-${version}.tgz";
-      hash = "sha256-g90qDzm1enUwaS4hcvFavOYSDaHz1GDtK8D+tpmW82Y=";
+      hash = "sha256-es2X9/chrOfsYS57MFbUBOhBDY0Q2NXlsvoL8JoVmGQ=";
     };
     aarch64-linux = {
       url = "https://registry.npmjs.org/@ampcode/cli-linux-arm64/-/cli-linux-arm64-${version}.tgz";
-      hash = "sha256-xHhdyLocQsrrad5QHGTVUCs+iKl9m4AGsVwLcLX5mvw=";
+      hash = "sha256-fhTZkcPGRdJD/NPr2ToOcUk/AWvmyGwVm2TDmFff0lw=";
     };
     x86_64-darwin = {
       url = "https://registry.npmjs.org/@ampcode/cli-darwin-x64/-/cli-darwin-x64-${version}.tgz";
-      hash = "sha256-SUOFNSPOha/N1O46yWIhfymsh7CZWrhkxcdGYfRJqAM=";
+      hash = "sha256-mlJAo+X9rU/NHv9MbCBVp3tuzWlBXJYpSTQuRXj0T4s=";
     };
     aarch64-darwin = {
       url = "https://registry.npmjs.org/@ampcode/cli-darwin-arm64/-/cli-darwin-arm64-${version}.tgz";
-      hash = "sha256-k8/4u312+R85SCpAOPc76W6jWCidsBGaJmC87FN7rHU=";
+      hash = "sha256-mlrtx/wvS6XEGFgfshoLcMB1GSMDluaANmdSTXLSiuc=";
     };
   };
   platformSource = platformSources.${stdenvNoCC.hostPlatform.system}
